@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-06-30 15:46+0000\n"
+"PO-Revision-Date: 2026-11-28 17:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_picking__release_ready_count
@@ -31,7 +31,7 @@ msgstr "N° di movimenti che richiedono il rilascio"
 #: code:addons/stock_available_to_promise_release/models/stock_move.py:0
 #, python-format
 msgid "- Product: %(product_name)s (Picking: %(picking_name)s)\n"
-msgstr ""
+msgstr "- Prodotto: %(product_name)s (Prelievo: %(picking_name)s)\n"
 
 #. module: stock_available_to_promise_release
 #. odoo-python
@@ -270,6 +270,8 @@ msgid ""
 "Moves:\n"
 "\n"
 msgstr ""
+"Movimenti:\n"
+"\n"
 
 #. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_move__need_release
@@ -307,6 +309,8 @@ msgid ""
 "Origin Moves:\n"
 "\n"
 msgstr ""
+"Movimenti di origine:\n"
+"\n"
 
 #. module: stock_available_to_promise_release
 #: model:ir.model,name:stock_available_to_promise_release.model_stock_picking_type
@@ -402,6 +406,8 @@ msgid ""
 "Some origin moves are currently in progress. Either the picking is printed, "
 "either the move done quantity is already filled in.\n"
 msgstr ""
+"Alcuni movimenti di origine sono attualmente in corso. Il prelievo è stato "
+"stampato oppure la quantità completata del movimento è già stata compilata.\n"
 
 #. module: stock_available_to_promise_release
 #. odoo-python
@@ -409,6 +415,8 @@ msgstr ""
 #, python-format
 msgid "Some origin moves are not consumed by their destination moves.\n"
 msgstr ""
+"Alcuni movimenti di origine non sono consumati dai rispettivi movimenti di "
+"destinazione.\n"
 
 #. module: stock_available_to_promise_release
 #: model:ir.model,name:stock_available_to_promise_release.model_stock_release
@@ -469,6 +477,8 @@ msgid ""
 "The move for product (%(product_name)s) in picking (%(picking_name)s) is not "
 "allowed to be unreleased:\n"
 msgstr ""
+"Non è consentito annullare il rilascio del movimento per il prodotto (%"
+"(product_name)s) nel prelievo (%(picking_name)s):\n"
 
 #. module: stock_available_to_promise_release
 #. odoo-python
@@ -480,6 +490,11 @@ msgid ""
 "picking, the stock rule parameter 'Release based on Available to Promise' is "
 "not set."
 msgstr ""
+"Il movimento nel prelievo (%(picking_name)s) per il prodotto (%(product_name)"
+"s) non è derilasciabile (richiede rilascio, stato non in Completato o "
+"Annullato, non è un prelievo in uscita, il parametro della regola di "
+"magazzino 'Rilascio in base alla disponibilità alle promesse' non è "
+"impostato)."
 
 #. module: stock_available_to_promise_release
 #. odoo-python
@@ -503,12 +518,14 @@ msgstr "Il record selezionato verrà rilasciato."
 #: code:addons/stock_available_to_promise_release/models/stock_move.py:0
 #, python-format
 msgid "The user is not in the Stock Group.\n"
-msgstr ""
+msgstr "L'utente non appartiene al gruppo Magazzino.\n"
 
 #. module: stock_available_to_promise_release
 #: model:ir.model.fields,help:stock_available_to_promise_release.field_stock_move__unrelease_not_allowed_message
 msgid "This is the reason why unrelease is not allowed for this move."
 msgstr ""
+"Questo è il motivo per cui l'annullamento del rilascio non è consentito per "
+"questo movimento."
 
 #. module: stock_available_to_promise_release
 #: model_terms:ir.actions.act_window,help:stock_available_to_promise_release.stock_move_release_action
@@ -559,7 +576,7 @@ msgstr "Rilascio allocazioni movimento"
 #. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_move__unrelease_not_allowed_message
 msgid "Unrelease Not Allowed Message"
-msgstr ""
+msgstr "Messaggio annullamento rilascio non consentito"
 
 #. module: stock_available_to_promise_release
 #: model:ir.actions.act_window,name:stock_available_to_promise_release.action_view_stock_picking_unrelease_form
