@@ -35,6 +35,13 @@ const Reception = {
                         </v-col>
                     </v-row>
                 </div>
+                <div class="button-list button-vertical-list full">
+                    <v-row align="center">
+                        <v-col class="text-center" cols="12">
+                            <btn-back />
+                        </v-col>
+                    </v-row>
+                </div>
             </template>
             <template v-if="state_is('manual_selection') && visible_pickings">
                 <list-filter
@@ -86,6 +93,13 @@ const Reception = {
                                 :title="picking_complete ? $t('reception.confirm_reception.title') : $t('reception.confirm_partial_reception.title')"
                                 :message="picking_complete ? $t('reception.confirm_reception.message') : $t('reception.confirm_partial_reception.message')"
                                 >{{ $t("reception.select_move.btn.mark_as_done") }}</btn-confirm-dialog>
+                        </v-col>
+                    </v-row>
+                </div>
+                <div class="button-list button-vertical-list full">
+                    <v-row align="center">
+                        <v-col class="text-center" cols="12">
+                            <btn-back />
                         </v-col>
                     </v-row>
                 </div>
