@@ -1090,24 +1090,6 @@ class LocationContentTransferSetDestinationNextOperationSpecialCase(
         )
 
     def test_set_destination_line_two_lines_on_move(self):
-        product_tracked = (
-            self.env["product.product"]
-            .sudo()
-            .create(
-                {
-                    "name": "Product Tracked",
-                    "type": "product",
-                    "default_code": "TRACKED",
-                    "barcode": "TRACKED",
-                    "tracking": "lot",
-                }
-            )
-        )
-        lot1 = self._create_lot(product_tracked)
-        lot2 = self._create_lot(product_tracked)
-        self._update_qty_in_location(self.content_loc_1, product_tracked, 5.0, lot=lot1)
-        self._update_qty_in_location(self.content_loc_1, product_tracked, 5.0, lot=lot2)
-
         response = self.service.dispatch(
             "scan_location",
             params={
