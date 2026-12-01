@@ -32,7 +32,7 @@ class TestParse(TestSearchBaseCase):
         parsed_result = parser.parse(barcode)
         self.assertEqual(parsed_result["expiration_date"].raw, DATE)
 
-        # Ensure (240) is favored for product barcode
+        # Ensure (01) is favored for product barcode
         barcode = f"(01){PROD_GTIN14}(240){MANUF_CODE}"
         parsed_result = parser.parse(barcode)
-        self.assertEqual(parsed_result["product"].raw, MANUF_CODE)
+        self.assertEqual(parsed_result["product"].raw, PROD_GTIN14)

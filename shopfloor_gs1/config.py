@@ -13,12 +13,12 @@
 MAPPING_AI_TO_TYPE = {
     "00": "package",
     "01": "product",
-    "240": "product",
     "10": "lot",
     "11": "production_date",
     "15": "expiration_date",
     "17": "expiration_date",
     "21": "serial",
     "37": "qty",
+    "240": "manuf_product_code",
     "254": "location",
 }
