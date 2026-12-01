@@ -540,45 +540,46 @@ class LocationContentTransferSingleCase(LocationContentTransferCommonCase):
             - A default destination as a view
             - Postpone the first line
             - Validate the second line
-            - Only the first quantity should be transfered
-            - The backorder line should be proposed after
+            - Only the second quantity should be transferred
+            - The postponed line remains on the original picking in its source location
         """
-        move_line = self.picking3.move_line_ids[0]
-        previous_priority = move_line.shopfloor_priority
-        self.assertFalse(move_line.shopfloor_postponed)
+        move_line_0, move_line_1 = self.picking3.move_line_ids
+        previous_priority = move_line_0.shopfloor_priority
+        self.assertFalse(move_line_0.shopfloor_postponed)
         response = self.service.dispatch(
             "postpone_line",
-            params={"location_id": self.content_loc.id, "move_line_id": move_line.id},
+            params={"location_id": self.content_loc.id, "move_line_id": move_line_0.id},
         )
-        self.assertTrue(move_line.shopfloor_postponed)
-        self.assertEqual(move_line.shopfloor_priority, previous_priority + 1)
+        self.assertTrue(move_line_0.shopfloor_postponed)
+        self.assertEqual(move_line_0.shopfloor_priority, previous_priority + 1)
 
         self.assert_response_start_single(response, self.picking3, postponed=True)
 
-        # Select the next line
-        move_line = self.picking3.move_line_ids[1]
-        previous_priority = move_line.shopfloor_priority
-        self.assertFalse(move_line.shopfloor_postponed)
-
-        # Set the destination
+        # Validate the second line (in content_loc_1)
+        self.assertFalse(move_line_1.shopfloor_postponed)
         response = self.service.dispatch(
             "set_destination_line",
             params={
-                "location_id": self.content_loc.id,
-                "move_line_id": move_line.id,
-                "quantity": move_line.reserved_uom_qty,
+                "location_id": move_line_1.location_id.id,
+                "move_line_id": move_line_1.id,
+                "quantity": move_line_1.reserved_uom_qty,
                 "barcode": self.shelf1.barcode,
             },
         )
-        backorder = self.picking3.backorder_ids
-        self.assertTrue(backorder)
-        message = {
-            "body": "Content line transferred from Content Location to Shelf 1",
-            "message_type": "success",
-        }
+        split_order = self.picking3.backorder_ids
+        self.assertTrue(split_order)
+        self.assertEqual(split_order.state, "done")
+        self.assertEqual(split_order.move_line_ids, move_line_1)
+        self.assertEqual(self.picking3.state, "assigned")
+        self.assertEqual(self.picking3.move_line_ids, move_line_0)
 
-        # Check the backorder is proposed to operator
-        self.assert_response_start_single(response, backorder, message=message)
+        # No more lines in content_loc_1 -> returns to scan_location
+        self.assert_response_start(
+            response,
+            message=self.service.msg_store.location_content_transfer_item_complete(
+                move_line_1.location_id, self.shelf1
+            ),
+        )
 
     def test_stock_out_package_wrong_parameters(self):
         """Wrong 'location_id' and 'package_level_id' parameters, redirect the
