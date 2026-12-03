@@ -7,6 +7,14 @@
 Vue.component("batch-picking-detail", {
     props: ["record"],
     methods: {
+        _round_field(rec, field) {
+            const val = _.result(rec, field.path);
+            if (val === undefined || val === null || isNaN(val)) {
+                return val;
+            }
+            // EPSILON avoids IEEE 754 float midpoint issues (e.g. 1.005 * 100 = 100.4999...)
+            return Math.round((Number(val) + Number.EPSILON) * 100) / 100;
+        },
         detail_fields() {
             return [
                 {
@@ -20,6 +28,7 @@ Vue.component("batch-picking-detail", {
                 {
                     path: "weight",
                     label: this.$t("batch_picking_detail.total_weight"),
+                    renderer: this._round_field,
                 },
             ];
         },
@@ -33,6 +42,7 @@ Vue.component("batch-picking-detail", {
                 {
                     path: "weight",
                     label: this.$t("batch_picking_detail.weight"),
+                    renderer: this._round_field,
                 },
             ];
         },
