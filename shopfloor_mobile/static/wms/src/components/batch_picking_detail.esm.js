@@ -40,6 +40,7 @@ Vue.component("batch-picking-detail", {
             return {
                 group_title_default: this.$t("batch_picking_detail.pickings_list"),
                 group_color: this.utils.colors.color_for("screen_step_todo"),
+                show_title: false,
                 list_item_options: {
                     key_title: "name",
                     loud_title: true,
