@@ -50,6 +50,10 @@ class StockMove(models.Model):
         help="Available to Promise quantity minus quantities promised "
         " to moves with higher priority (in initial demand's UoM).",
     )
+    has_available_to_promise = fields.Boolean(
+        compute="_compute_has_available_to_promise",
+        search="_search_has_available_to_promise",
+    )
     release_ready = fields.Boolean(
         compute="_compute_release_ready",
         search="_search_release_ready",
@@ -100,6 +104,15 @@ class StockMove(models.Model):
                 picking_name=move.picking_id.display_name,
             )
         return message
+
+    @api.depends("need_release")
+    def _compute_has_available_to_promise(self):
+        # Allow to support different criteria than need_release in extension modules
+        for move in self:
+            move.has_available_to_promise = move.need_release
+
+    def _search_has_available_to_promise(self, operator, value):
+        return [("need_release", operator, value)]
 
     @api.depends("need_release", "rule_id", "rule_id.available_to_promise_defer_pull")
     @api.depends_context("uid")
@@ -160,7 +173,7 @@ class StockMove(models.Model):
         """
         self.ensure_one()
         return (
-            not self.need_release
+            not self.has_available_to_promise
             and self.state not in ("done", "cancel")
             and self.picking_type_id.code == "outgoing"
             and self.rule_id.available_to_promise_defer_pull
@@ -544,7 +557,7 @@ class StockMove(models.Model):
         }
         if operator not in operator_mapping:
             raise UserError(_("Unsupported operator %s") % (operator,))
-        moves = self.search([("need_release", "=", True)])
+        moves = self.search([("has_available_to_promise", "=", True)])
         operator_func = operator_mapping[operator]
         # computed field has no depends set, invalidate cache before reading
         moves.invalidate_recordset(["ordered_available_to_promise_uom_qty"])
