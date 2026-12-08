@@ -19,6 +19,7 @@
     ],
     "installable": True,
     "license": "LGPL-3",
+    "maintainers": ["jbaudoux"],
     "application": False,
     "development_status": "Beta",
 }
