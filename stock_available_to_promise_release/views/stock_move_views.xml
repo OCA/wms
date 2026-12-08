@@ -7,6 +7,9 @@
         <field name="inherit_id" ref="stock.view_move_tree" />
         <field eval="900" name="priority" />
         <field name="arch" type="xml">
+            <field name="date" position="attributes">
+                <attribute name="optional">show</attribute>
+            </field>
             <field name="reference" position="before">
                 <field name="warehouse_id" optional="hide" />
             </field>
@@ -51,8 +54,8 @@
             </group>
         </field>
     </record>
-    <record id="view_move_release_search" model="ir.ui.view">
-        <field name="name">stock.move.release.search</field>
+    <record id="view_move_search" model="ir.ui.view">
+        <field name="name">stock.move.search stock_available_to_promise_release</field>
         <field name="model">stock.move</field>
         <field name="inherit_id" ref="stock.view_move_search" />
         <field name="arch" type="xml">
@@ -66,12 +69,41 @@
             </field>
         </field>
     </record>
+    <record id="view_move_release_search" model="ir.ui.view">
+        <field name="name">stock.move.release.search</field>
+        <field name="model">stock.move</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="stock.view_move_search" />
+        <field eval="900" name="priority" />
+        <field name="arch" type="xml">
+            <filter name="inventory" position="after">
+                <separator />
+                <filter
+                    string="Releases Overdue"
+                    name="release_overdue"
+                    domain="[('need_release', '=', True), ('date', '&lt;=', (context_today() + relativedelta(days=-1)).strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    string="Releases Today"
+                    name="release_today"
+                    domain="[('need_release', '=', True),
+                ('date', '&gt;', (context_today() + relativedelta(days=-1)).strftime('%Y-%m-%d')),
+                ('date', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    string="Releases Upcoming"
+                    name="release_upcoming"
+                    domain="[('need_release', '=', True), ('date', '&gt;=', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"
+                />
+            </filter>
+        </field>
+    </record>
     <record id="stock_move_release_action" model="ir.actions.act_window">
         <field name="name">Moves Allocations</field>
         <field name="res_model">stock.move</field>
         <field name="type">ir.actions.act_window</field>
         <field name="view_mode">tree,kanban,form</field>
-        <field name="search_view_id" ref="stock.view_move_search" />
+        <field name="search_view_id" ref="view_move_release_search" />
         <field
             name="view_ids"
             eval="[(5, 0, 0),
