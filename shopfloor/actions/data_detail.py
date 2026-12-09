@@ -230,12 +230,21 @@ class DataDetailAction(Component):
         ]
 
     @ensure_model("product.packaging")
-    def packaging_detail(self, record, **kw):
+    def packaging(self, record, **kw):
+        return self._jsonify(record, self._packaging_detail_parser, **kw)
+
+    def _product_packaging(self, rec, field):
         return self._jsonify(
-            record.with_context(packaging=record.id),
+            rec.packaging_ids.filtered(lambda x: x.qty),
             self._packaging_detail_parser,
-            **kw,
+            multi=True,
         )
+
+    @property
+    def _package_packaging_parser(self):
+        return [
+            ("product_packaging_id:packaging", self._packaging_detail_parser),
+        ]
 
     @property
     def _packaging_detail_parser(self):
@@ -246,5 +255,10 @@ class DataDetailAction(Component):
             ("max_weight", lambda rec, fname: rec.package_type_id.max_weight),
             "length_uom_name:length_uom",
             "weight_uom_name:weight_uom",
-            "barcode:barcode",
+            "barcode",
+            "weight",
+            (
+                "package_type_id:package_type",
+                lambda rec, fname: rec.package_type_id.name or None,
+            ),
         ]
