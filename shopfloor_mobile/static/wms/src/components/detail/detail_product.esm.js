@@ -54,7 +54,15 @@ Vue.component("detail-product", {
             ];
         },
         packaging_detail_fields() {
-            return [{path: "name", renderer: this.render_packaging}];
+            return [
+                {path: "name", renderer: this.render_packaging, klass: "loud"},
+                {path: "qty", label: this.$t("common.qty")},
+                {path: "height", label: this.$t("common.height")},
+                {path: "width", label: this.$t("common.width")},
+                {path: "length", label: this.$t("common.length")},
+                {path: "weight", label: this.$t("common.weight")},
+                {path: "package_type", label: this.$t("common.package_type")},
+            ];
         },
         supplier_detail_fields() {
             return [
