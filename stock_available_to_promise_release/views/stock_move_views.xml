@@ -80,10 +80,8 @@
                      (0, 0, {'view_mode': 'form', 'view_id': ref('view_move_release_form')}),
                      ]"
         />
-        <field
-            name="context"
-        >{'search_default_groupby_picking_id': 1, 'search_default_release_ready': 1}</field>
-        <field name="domain">[('need_release', '=' , True)]</field>
+        <field name="context">{'search_default_release_ready': 1}</field>
+        <field name="domain">[('has_available_to_promise', '=' , True)]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Create a new stock movement
