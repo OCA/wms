@@ -160,6 +160,11 @@ msgstr ""
 "biti otpušteni ručno kad postoje dovoljne količine za obećati."
 
 #. module: stock_available_to_promise_release
+#: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_move__has_available_to_promise
+msgid "Has Available To Promise"
+msgstr ""
+
+#. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_release__id
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_unrelease__id
 msgid "ID"

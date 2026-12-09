@@ -165,6 +165,11 @@ msgstr ""
 "disponibilità per le promesse."
 
 #. module: stock_available_to_promise_release
+#: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_move__has_available_to_promise
+msgid "Has Available To Promise"
+msgstr ""
+
+#. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_release__id
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_unrelease__id
 msgid "ID"
@@ -477,8 +482,8 @@ msgid ""
 "The move for product (%(product_name)s) in picking (%(picking_name)s) is not "
 "allowed to be unreleased:\n"
 msgstr ""
-"Non è consentito annullare il rilascio del movimento per il prodotto (%"
-"(product_name)s) nel prelievo (%(picking_name)s):\n"
+"Non è consentito annullare il rilascio del movimento per il prodotto "
+"(%(product_name)s) nel prelievo (%(picking_name)s):\n"
 
 #. module: stock_available_to_promise_release
 #. odoo-python
@@ -490,11 +495,11 @@ msgid ""
 "picking, the stock rule parameter 'Release based on Available to Promise' is "
 "not set."
 msgstr ""
-"Il movimento nel prelievo (%(picking_name)s) per il prodotto (%(product_name)"
-"s) non è derilasciabile (richiede rilascio, stato non in Completato o "
-"Annullato, non è un prelievo in uscita, il parametro della regola di "
-"magazzino 'Rilascio in base alla disponibilità alle promesse' non è "
-"impostato)."
+"Il movimento nel prelievo (%(picking_name)s) per il prodotto "
+"(%(product_name)s) non è derilasciabile (richiede rilascio, stato non in "
+"Completato o Annullato, non è un prelievo in uscita, il parametro della "
+"regola di magazzino 'Rilascio in base alla disponibilità alle promesse' non "
+"è impostato)."
 
 #. module: stock_available_to_promise_release
 #. odoo-python
