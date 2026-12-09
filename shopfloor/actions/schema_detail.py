@@ -124,8 +124,8 @@ class ShopfloorSchemaDetailAction(Component):
             "product_code": {"type": "string", "nullable": True, "required": False},
         }
 
-    def packaging_detail(self):
-        schema = self.packaging()
+    def packaging(self):
+        schema = super().packaging()
         schema.update(
             {
                 "length": {"type": "float", "nullable": True, "required": False},
@@ -135,6 +135,8 @@ class ShopfloorSchemaDetailAction(Component):
                 "length_uom": {"type": "string", "nullable": True, "required": False},
                 "weight_uom": {"type": "string", "nullable": True, "required": False},
                 "barcode": {"type": "string", "nullable": True, "required": False},
+                "weight": {"type": "float", "required": False},
+                "package_type": {"type": "string", "nullable": True, "required": False},
             }
         )
         return schema
