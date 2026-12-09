@@ -229,26 +229,9 @@ class DataDetailAction(Component):
             "product_code",
         ]
 
-    @ensure_model("product.packaging")
-    def packaging(self, record, **kw):
-        return self._jsonify(record, self._packaging_detail_parser, **kw)
-
-    def _product_packaging(self, rec, field):
-        return self._jsonify(
-            rec.packaging_ids.filtered(lambda x: x.qty),
-            self._packaging_detail_parser,
-            multi=True,
-        )
-
     @property
-    def _package_packaging_parser(self):
-        return [
-            ("product_packaging_id:packaging", self._packaging_detail_parser),
-        ]
-
-    @property
-    def _packaging_detail_parser(self):
-        return self._packaging_parser + [
+    def _packaging_parser(self):
+        return super()._packaging_parser + [
             "packaging_length:length",
             "width",
             "height",
