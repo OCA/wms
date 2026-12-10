@@ -391,9 +391,9 @@ class LocationContentTransfer(Component):
                 return self._response_for_start(
                     message=self.msg_store.location_empty(location)
                 )
-            new_moves._action_confirm(merge=False)
-            new_moves._action_assign()
-            if not all([x.state == "assigned" for x in new_moves]):
+            new_moves = new_moves._action_confirm(merge=False)
+            new_moves.picking_id.is_shopfloor_created = True
+            if any([x.state != "assigned" for x in new_moves]):
                 savepoint.rollback()
                 return self._response_for_start(
                     message=self.msg_store.new_move_lines_not_assigned()
@@ -920,31 +920,36 @@ class LocationContentTransfer(Component):
                 message=message,
             )
 
+        stock_action = self._actions_for("stock")
+        if quantity < move_line.qty_done:
+            move_line._split_partial_quantity_to_be_done(
+                quantity,
+                split_default_vals={
+                    "qty_done": move_line.qty_done - quantity,
+                    "shopfloor_priority": move_line.shopfloor_priority - 1,
+                },
+            )
+
+            # If partial qty, we let the package on the remaining line
+            if move_line.package_id == move_line.result_package_id:
+                move_line.result_package_id = False
+
         move_line.qty_done = quantity
+
         if empty_package and not scan_package:
             scan_package = empty_package
         self._write_destination_on_lines(move_line, dest_location, scan_package)
 
-        stock = self._actions_for("stock")
+        move_line.move_id.split_other_move_lines(move_line, intersection=True)
+        stock_action.validate_moves(move_line.move_id)
 
-        backorders = stock.validate_moves(move_line.move_id)
-        if backorders:
-            for move_line in backorders.mapped("move_line_ids"):
-                move_line.qty_done = move_line.reserved_uom_qty
-            backorders.user_id = self.env.user
-            # process first backorder of current line
-            move_lines = backorders.move_line_ids
-        else:
-            move_lines = self._find_transfer_move_lines(move_line.location_id)
-        message = self.msg_store.location_content_transfer_item_complete(
-            location, dest_location
-        )
-        completion_info = self._actions_for("completion.info")
-        completion_info_popup = completion_info.popup(move_line)
+        next_move_lines = self._find_transfer_move_lines(move_line.location_id)
         return self._response_for_start_single(
-            move_lines.mapped("picking_id"),
-            message=message,
-            popup=completion_info_popup,
+            next_move_lines.picking_id,
+            message=self.msg_store.location_content_transfer_item_complete(
+                location, dest_location
+            ),
+            popup=self._actions_for("completion.info").popup(move_line),
         )
 
     def postpone_package(self, location_id, package_level_id):
