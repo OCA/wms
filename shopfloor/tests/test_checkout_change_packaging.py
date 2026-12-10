@@ -8,7 +8,10 @@ class CheckoutListSetPackagingCase(CheckoutCommonCase):
     @classmethod
     def setUpClassBaseData(cls):
         super().setUpClassBaseData()
-        cls.env["stock.package.type"].sudo().search([]).active = False
+        if "active" in cls.env["stock.package.type"]._fields:
+            cls.env["stock.package.type"].sudo().search([]).active = False
+        else:
+            cls.env["stock.package.type"].sudo().search([]).unlink()
         pallet_type = (
             cls.env["product.packaging.level"]
             .sudo()
