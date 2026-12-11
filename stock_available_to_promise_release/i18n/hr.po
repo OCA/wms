@@ -352,7 +352,7 @@ msgstr ""
 #. module: stock_available_to_promise_release
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_move__release_ready
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_picking__release_ready
-#: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_move_release_search
+#: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_move_search
 #: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_picking_release_search
 msgid "Release Ready"
 msgstr "Spremno za otpuštanje"
@@ -367,6 +367,21 @@ msgstr "Otpusti alokacije prijenosa"
 #: model:ir.model.fields,field_description:stock_available_to_promise_release.field_stock_rule__available_to_promise_defer_pull
 msgid "Release based on Available to Promise"
 msgstr "Otpusti bazirano na raspoloživom za obećati"
+
+#. module: stock_available_to_promise_release
+#: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_move_release_search
+msgid "Releases Overdue"
+msgstr ""
+
+#. module: stock_available_to_promise_release
+#: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_move_release_search
+msgid "Releases Today"
+msgstr ""
+
+#. module: stock_available_to_promise_release
+#: model_terms:ir.ui.view,arch_db:stock_available_to_promise_release.view_move_release_search
+msgid "Releases Upcoming"
+msgstr ""
 
 #. module: stock_available_to_promise_release
 #: model:ir.model,name:stock_available_to_promise_release.model_stock_return_picking
