@@ -43,12 +43,6 @@ msgid "Available Qty"
 msgstr "Quantité Disponible"
 
 #. module: sale_stock_available_to_promise_release
-#: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_stock_move__carrier_id
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_picking_release_search
-msgid "Carrier"
-msgstr "Transporteur"
-
-#. module: sale_stock_available_to_promise_release
 #: model:ir.model,name:sale_stock_available_to_promise_release.model_res_company
 msgid "Companies"
 msgstr "Sociétés"
@@ -64,16 +58,6 @@ msgid "Delayed Qty"
 msgstr "Qté différée"
 
 #. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_search
-msgid "Delivery Date"
-msgstr "Date de livraison"
-
-#. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_tree
-msgid "Delivery Method"
-msgstr "Méthode de livraison"
-
-#. module: sale_stock_available_to_promise_release
 #: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_sale_order_line__expected_availability_date
 msgid "Expected Availability Date"
 msgstr "Date de Livraison Attendue"
@@ -84,19 +68,9 @@ msgid "Fully Available"
 msgstr "Disponible en Totalité"
 
 #. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_search
-msgid "Further Shipment"
-msgstr "Expédition ultérieure"
-
-#. module: sale_stock_available_to_promise_release
 #: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_sale_order__is_ok_expected_delivery_date
 msgid "Is Ok Expected Delivery Date"
 msgstr "Date de Livraison Prévue Est Ok"
-
-#. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_search
-msgid "Late Shipment"
-msgstr "Expédition retardée"
 
 #. module: sale_stock_available_to_promise_release
 #: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_sale_order__move_need_release_count
@@ -153,30 +127,36 @@ msgid "Show Available column in SO and quotation reports"
 msgstr "Afficher la colonne « Disponible » dans les rapports de SO et de devis"
 
 #. module: sale_stock_available_to_promise_release
-#: model:ir.model,name:sale_stock_available_to_promise_release.model_stock_move
-msgid "Stock Move"
-msgstr "Mouvement de stock"
-
-#. module: sale_stock_available_to_promise_release
 #: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_res_company__stock_sale_report_display_is_available
 #: model:ir.model.fields,field_description:sale_stock_available_to_promise_release.field_res_config_settings__stock_sale_report_display_is_available
 msgid "Stock Sale Report Display Is Available"
 msgstr ""
 
 #. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_search
-msgid "Today Shipment"
-msgstr ""
-
-#. module: sale_stock_available_to_promise_release
-#: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.view_move_release_tree
-msgid "Weight"
-msgstr "Poids"
-
-#. module: sale_stock_available_to_promise_release
 #: model_terms:ir.ui.view,arch_db:sale_stock_available_to_promise_release.report_saleorder_document
 msgid "Yes"
 msgstr "Oui"
+
+#~ msgid "Carrier"
+#~ msgstr "Transporteur"
+
+#~ msgid "Delivery Date"
+#~ msgstr "Date de livraison"
+
+#~ msgid "Delivery Method"
+#~ msgstr "Méthode de livraison"
+
+#~ msgid "Further Shipment"
+#~ msgstr "Expédition ultérieure"
+
+#~ msgid "Late Shipment"
+#~ msgstr "Expédition retardée"
+
+#~ msgid "Stock Move"
+#~ msgstr "Mouvement de stock"
+
+#~ msgid "Weight"
+#~ msgstr "Poids"
 
 #~ msgid "Procurement Group"
 #~ msgstr "Groupe d'approvisionnement"
