@@ -20,6 +20,7 @@ Vue.component("batch-picking-detail", {
                 {
                     path: "weight",
                     label: this.$t("batch_picking_detail.total_weight"),
+                    renderer: this.utils.display.render_field_round_by(3),
                 },
             ];
         },
@@ -33,6 +34,7 @@ Vue.component("batch-picking-detail", {
                 {
                     path: "weight",
                     label: this.$t("batch_picking_detail.weight"),
+                    renderer: this.utils.display.render_field_round_by(3),
                 },
             ];
         },
