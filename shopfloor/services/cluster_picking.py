@@ -567,6 +567,10 @@ class ClusterPicking(Component):
 
     def _scan_line_by_package(self, picking, move_line, package, batch, sublocation):
         """Package scanned, just work with it."""
+        if package != move_line.package_id:
+            return self._response_for_start_line(
+                move_line, message=self.msg_store.wrong_record(package)
+            )
         quantity = self._get_prefill_qty(move_line)
         return self._response_for_scan_destination(move_line, qty_done=quantity)
 
@@ -579,6 +583,11 @@ class ClusterPicking(Component):
         If the product is tracked by lot and there is only one lot id in the location
         not in a package. It can safely be picked up.
         """
+        if product != move_line.product_id:
+            return self._response_for_start_line(
+                move_line, message=self.msg_store.wrong_record(product)
+            )
+
         message = None
         location_quants = move_line.location_id.quant_ids.filtered(
             lambda quant: quant.quantity > 0 and quant.product_id == product
@@ -616,6 +625,11 @@ class ClusterPicking(Component):
         If the packaging product is part of several packages in the same location,
         we can't be sure it's the correct one, in such case, ask to scan a package
         """
+        if packaging.product_id != move_line.product_id:
+            return self._response_for_start_line(
+                move_line, message=self.msg_store.wrong_record(packaging)
+            )
+
         response = self._check_first_scan_location_or_pack_first(move_line, sublocation)
         if response:
             return response
