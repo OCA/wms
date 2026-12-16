@@ -2,6 +2,8 @@
 # Copyright 2024 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from functools import partial
+
 from odoo.osv.expression import AND
 
 from odoo.addons.component.core import Component
@@ -117,6 +119,9 @@ class SearchAction(Component):
     def _barcode_type_handler(self):
         return {
             "product": self._find_product,
+            "manuf_product_code": partial(
+                self._find_product, btype="manuf_product_code"
+            ),
             "package": self._find_package,
             "picking": self._find_picking,
             "location": self._find_location,

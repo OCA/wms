@@ -42,7 +42,7 @@ class TestFindHri(TestSearchBaseCase):
         res = self.search.find(GS1_GTIN_BARCODE_1_HRI, types=("product",))
         self.assertEqual(res.record, rec)
         rec.barcode = MANUF_CODE
-        res = self.search.find(GS1_MANUF_BARCODE_HRI, types=("product",))
+        res = self.search.find(GS1_MANUF_BARCODE_HRI, types=("manuf_product_code",))
         self.assertEqual(res.record, rec)
 
     def test_find_lot(self):
