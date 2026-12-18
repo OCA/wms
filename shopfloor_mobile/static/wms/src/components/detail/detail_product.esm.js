@@ -54,7 +54,14 @@ Vue.component("detail-product", {
             ];
         },
         packaging_detail_fields() {
-            return [{path: "name", renderer: this.render_packaging}];
+            return [
+                {path: "qty", label: this.$t("common.qty")},
+                {path: "height", label: this.$t("common.height")},
+                {path: "width", label: this.$t("common.width")},
+                {path: "length", label: this.$t("common.length")},
+                {path: "weight", label: this.$t("common.weight")},
+                {path: "package_type", label: this.$t("common.package_type")},
+            ];
         },
         supplier_detail_fields() {
             return [
@@ -149,10 +156,24 @@ Vue.component("detail-product", {
 
     <div class="packaging mb-4" v-if="opts.full_detail && record.packaging">
         <separator-title>{{ $t("product.packaging") }}</separator-title>
-        <list
-            :records="record.packaging"
-            :options="{key_title: 'display_name', list_item_fields: packaging_detail_fields()}"
-            />
+        <v-expansion-panels>
+            <v-expansion-panel
+                v-for="(pack, index) in record.packaging"
+                :key="make_component_key(['packaging', pack.id || index])"
+            >
+                <v-expansion-panel-header class="font-weight-bold">
+                    {{ render_packaging(pack) }}
+                </v-expansion-panel-header>
+                <v-expansion-panel-content>
+                    <div
+                        v-for="field in packaging_detail_fields()"
+                        :key="field.path"
+                    >
+                        <span>{{ field.label }}: {{ _.get(pack, field.path) }}</span>
+                    </div>
+                </v-expansion-panel-content>
+            </v-expansion-panel>
+        </v-expansion-panels>
     </div>
 
     <div class="locations mb-4" v-if="record.locations">

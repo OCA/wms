@@ -228,6 +228,7 @@ class ActionsDataDetailCaseBase(ActionsDataCaseBase):
         detail = {
             "qty_available": qty_available,
             "qty_reserved": qty_reserved,
+            "packaging": [self.data_detail.packaging(record.packaging_ids)],
         }
         locations_info = []
         for location in locations:
@@ -277,5 +278,7 @@ class ActionsDataDetailCaseBase(ActionsDataCaseBase):
                 "length_uom": record.length_uom_name,
                 "weight_uom": record.weight_uom_name,
                 "barcode": record.barcode,
+                "weight": record.weight,
+                "package_type": record.package_type_id.name or None,
             },
         )

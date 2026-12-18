@@ -79,6 +79,10 @@
   "common.lot": "Lot",
   "common.vendor_name": "Vendor Name",
   "common.qty": "Qty",
+  "common.height": "Height",
+  "common.width": "Width",
+  "common.weight": "Weight",
+  "common.length": "Length",
 
   "picking_select.requested": "Requested",
   "picking_select.taken": "Taken",
