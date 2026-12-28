@@ -92,6 +92,11 @@ msgid "Created on"
 msgstr ""
 
 #. module: stock_release_channel_shipment_advice_deliver
+#: model:ir.model.fields,field_description:stock_release_channel_shipment_advice_deliver.field_stock_release_channel_deliver_check_wizard__allowed_to_unrelease_picking_ids
+msgid "Current pickings that will be unreleased"
+msgstr ""
+
+#. module: stock_release_channel_shipment_advice_deliver
 #: model_terms:ir.ui.view,arch_db:stock_release_channel_shipment_advice_deliver.stock_release_channel_form_view
 msgid "Deliver"
 msgstr ""
@@ -256,9 +261,9 @@ msgstr ""
 #. module: stock_release_channel_shipment_advice_deliver
 #: model_terms:ir.ui.view,arch_db:stock_release_channel_shipment_advice_deliver.stock_release_channel_deliver_check_wizard_form_view
 msgid ""
-"There are some preparations that have not been completed.\n"
-"                    If you choose to proceed, these preparations will be unreleased.<br/>\n"
-"                    Are you sure you want to proceed with the delivery?"
+"There are some preparations that have not been completed.<br/>\n"
+"                    If you choose to proceed, these preparations will be unreleased and won't be delivered or delivered partially.<br/><br/>\n"
+"                    <b>Are you sure you want to proceed with the delivery?</b>"
 msgstr ""
 
 #. module: stock_release_channel_shipment_advice_deliver
