@@ -508,13 +508,10 @@ class StockLocation(models.Model):
                     % allowed_location.complete_name
                 )
                 # Reapply putaway strategy if particular rules have been put on product level
-                # Check if the allowed location is not self to avoid recursive computations
-                if allowed_location != self:
-                    final_location = allowed_location.with_context(
-                        disable_package_type_putaway_strategy=True
-                    )._get_putaway_strategy(product, quantity, package)
-                    return final_location
-                return allowed_location
+                final_location = allowed_location.with_context(
+                    disable_package_type_putaway_strategy=True
+                )._get_putaway_strategy(product, quantity, package)
+                return final_location
         _logger.debug(
             "Could not find a valid putaway location, fallback to %s",
             self.complete_name,
