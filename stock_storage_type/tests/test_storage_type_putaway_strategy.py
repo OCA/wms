@@ -419,7 +419,6 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
         must give priority to location that already contains the product
         (less qty first).
         """
-        StockLocation = self.env["stock.location"]
         self.cardboxes_location_storage_type.storage_category_id.write(
             {"allow_new_product": "same"}
         )
@@ -437,7 +436,7 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
             }
         )
 
-        location = StockLocation._get_package_type_putaway_strategy(
+        location = dest_location._get_package_type_putaway_strategy(
             dest_location, package, product, 1.0
         )
 
@@ -451,7 +450,7 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
             self.cardboxes_bin_3_location,
             10.0,
         )
-        location = StockLocation._get_package_type_putaway_strategy(
+        location = dest_location._get_package_type_putaway_strategy(
             dest_location, package, product, 1.0
         )
         self.assertEqual(location, self.cardboxes_bin_3_location)
@@ -463,7 +462,7 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
             self.cardboxes_bin_4_location,
             1.0,
         )
-        location = StockLocation._get_package_type_putaway_strategy(
+        location = dest_location._get_package_type_putaway_strategy(
             dest_location, package, product, 1.0
         )
         self.assertEqual(location, self.cardboxes_bin_4_location)
@@ -528,6 +527,203 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
 
         self.assertEqual(
             package_level.location_dest_id,
+            self.cardboxes_bin_4_location,
+        )
+
+    def test_storage_strategy_none_in_sequence_same_to_fixes(self):
+        """When a location has a strategy 'none' in sequence, stop
+
+        We can use it to stop computing the put-away when the destination
+        location match, In such a case, if the location match and a putaway
+        rule is defined on the product for this destination location,
+        the location destination will be the location from the putaway rule.
+
+        This is very usefull to support fixed location putaway
+
+        Case without package and with storage type destination the same as the
+        move destination.
+
+        Ex:
+        product putaway:
+        * in: Cardboxes
+        * out: cardboxes_bin_4_location
+
+        sequence:
+        1. Stock/Cardboxes: None
+
+        If a move is created with destination "Stock", the put-away rule stops
+        at sequence 1. Since a put away exists on the product for 'Cardboxes',
+        the product putaway is applied and the final destination is
+        'cardboxes_bin_4_location'
+
+        """
+        move = self._create_single_move(self.product)
+        move._assign_picking()
+        move.location_dest_id = self.cardboxes_location
+        self.assertEqual(move.location_dest_id, self.cardboxes_location)
+        package = self.env["stock.quant.package"].create(
+            {"product_packaging_id": self.product_lot_cardbox_product_packaging.id}
+        )
+        self._update_qty_in_location(
+            move.location_id, move.product_id, move.product_qty, package=package
+        )
+
+        # configure a new sequence with none in the parent location
+        self.cardboxes_package_storage_type.storage_location_sequence_ids.unlink()
+        self.cardboxes_location.pack_putaway_strategy = "none"
+        self.env["stock.storage.location.sequence"].create(
+            {
+                "package_type_id": self.cardboxes_package_storage_type.id,
+                "location_id": self.cardboxes_location.id,
+                "sequence": 1,
+            }
+        )
+
+        # create a put away rule on the product from cardboxes to bin 4
+        self.env["stock.putaway.rule"].create(
+            {
+                "location_in_id": self.cardboxes_location.id,
+                "location_out_id": self.cardboxes_bin_4_location.id,
+                "product_id": self.product.id,
+            }
+        )
+
+        move._action_assign()
+        move_line = move.move_line_ids
+        package_level = move_line.package_level_id
+
+        self.assertEqual(
+            package_level.location_dest_id,
+            self.cardboxes_bin_4_location,
+        )
+
+    def test_storage_strategy_none_in_sequence_nopackage_to_fixes(self):
+        """When a location has a strategy 'none' in sequence, stop
+
+        We can use it to stop computing the put-away when the destination
+        location match, In such a case, if the location match and a putaway
+        rule is defined on the product for this destination location,
+        the location destination will be the location from the putaway rule.
+
+        This is very usefull to support fixed location putaway
+
+        Case without package.
+
+        Ex:
+        product putaway:
+        * in: Cardboxes
+        * out: cardboxes_bin_4_location
+
+        sequence:
+        1. Stock/Cardboxes: None
+
+        If a move is created with destination "Stock", the put-away rule stops
+        at sequence 1. Since a put away exists on the product for 'Cardboxes',
+        the product putaway is applied and the final destination is
+        'cardboxes_bin_4_location'
+
+        """
+        move = self._create_single_move(self.product)
+        move.product_id.package_type_id = self.cardboxes_package_storage_type
+        move._assign_picking()
+        self.assertEqual(move.location_dest_id, self.stock_location)
+        self._update_qty_in_location(
+            move.location_id,
+            move.product_id,
+            move.product_qty,
+        )
+
+        # configure a new sequence with none in the parent location
+        self.cardboxes_package_storage_type.storage_location_sequence_ids.unlink()
+        self.cardboxes_location.pack_putaway_strategy = "none"
+        self.env["stock.storage.location.sequence"].create(
+            {
+                "package_type_id": self.cardboxes_package_storage_type.id,
+                "location_id": self.cardboxes_location.id,
+                "sequence": 1,
+            }
+        )
+
+        # create a put away rule on the product from cardboxes to bin 4
+        self.env["stock.putaway.rule"].create(
+            {
+                "location_in_id": self.cardboxes_location.id,
+                "location_out_id": self.cardboxes_bin_4_location.id,
+                "product_id": self.product.id,
+            }
+        )
+
+        move._action_assign()
+        move_line = move.move_line_ids
+
+        self.assertEqual(
+            move_line.location_dest_id,
+            self.cardboxes_bin_4_location,
+        )
+
+    def test_storage_strategy_none_in_sequence_nopackage_same_to_fixes(self):
+        """When a location has a strategy 'none' in sequence, stop
+
+        We can use it to stop computing the put-away when the destination
+        location match, In such a case, if the location match and a putaway
+        rule is defined on the product for this destination location,
+        the location destination will be the location from the putaway rule.
+
+        This is very usefull to support fixed location putaway
+
+        Case without package and with storage type destination the same as the
+        move destination.
+
+        Ex:
+        product putaway:
+        * in: Cardboxes
+        * out: cardboxes_bin_4_location
+
+        sequence:
+        1. Stock/Cardboxes: None
+
+        If a move is created with destination "Stock", the put-away rule stops
+        at sequence 1. Since a put away exists on the product for 'Cardboxes',
+        the product putaway is applied and the final destination is
+        'cardboxes_bin_4_location'
+
+        """
+        move = self._create_single_move(self.product)
+        move.product_id.package_type_id = self.cardboxes_package_storage_type
+        move.location_dest_id = self.cardboxes_location
+        move._assign_picking()
+        self.assertEqual(move.location_dest_id, self.cardboxes_location)
+        self._update_qty_in_location(
+            move.location_id,
+            move.product_id,
+            move.product_qty,
+        )
+
+        # configure a new sequence with none in the parent location
+        self.cardboxes_package_storage_type.storage_location_sequence_ids.unlink()
+        self.cardboxes_location.pack_putaway_strategy = "none"
+        self.env["stock.storage.location.sequence"].create(
+            {
+                "package_type_id": self.cardboxes_package_storage_type.id,
+                "location_id": self.cardboxes_location.id,
+                "sequence": 1,
+            }
+        )
+
+        # create a put away rule on the product from cardboxes to bin 4
+        self.env["stock.putaway.rule"].create(
+            {
+                "location_in_id": self.cardboxes_location.id,
+                "location_out_id": self.cardboxes_bin_4_location.id,
+                "product_id": self.product.id,
+            }
+        )
+
+        move._action_assign()
+        move_line = move.move_line_ids
+
+        self.assertEqual(
+            move_line.location_dest_id,
             self.cardboxes_bin_4_location,
         )
 
@@ -1125,4 +1321,55 @@ class TestPutawayStorageTypeStrategy(TestStorageTypeCommon):
         )
         self.assertEqual(
             product_mls.mapped("location_dest_id"), self.cardboxes_bin_1_location
+        )
+
+    def test_storage_strategy_override_standard(self):
+        """When a package type has locations sequence, respect them
+
+        In standard odoo, the package types putaway config is used to compute
+        a destination location without caring on the locations sequence.
+        If a sequence is configured, replace the computed destination with a new
+        one respecting it.
+
+        For the cardbox package type, the sequence favors at first the stock location.
+        """
+        move = self._create_single_move(self.product)
+        # move.location_dest_id = self.cardboxes_location.id
+        move._assign_picking()
+        package = self.env["stock.quant.package"].create(
+            {"product_packaging_id": self.product_lot_cardbox_product_packaging.id}
+        )
+        self._update_qty_in_location(
+            move.location_id, move.product_id, move.product_qty, package=package
+        )
+
+        # configure the sequence with none and allow mixed products
+        sequences = self.cardboxes_package_storage_type.storage_location_sequence_ids
+        self.assertTrue(len(sequences) > 1)
+        for seq in sequences:
+            location = seq.location_id
+            location.usage = "internal"
+            location.pack_putaway_strategy = "none"
+            # the location storage category is cardbox with mixed
+
+        # create an odoo standard putaway
+        package = self.env["stock.putaway.rule"].create(
+            {
+                "product_id": move.product_id.id,
+                "location_in_id": self.warehouse.lot_stock_id.id,
+                "location_out_id": move.location_id.id,
+            }
+        )
+
+        # put stock in the first location so that it's not used by standard
+        # odoo putaway computation
+        self._update_qty_in_location(sequences[0].location_id, move.product_id, 1)
+
+        move._action_assign()
+        move_line = move.move_line_ids
+
+        self.assertEqual(
+            move_line.location_dest_id,
+            sequences[0].location_id,
+            "the move line's destination must respect the locations sequence",
         )
