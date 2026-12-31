@@ -12,10 +12,10 @@ class ToursolverTask(models.Model):
         comodel_name="stock.release.channel", string="Release Channel", readonly=True
     )
 
-    def _toursolver_new_shipment_advice_planer(self, resource, pickings_to_plan):
-        planner = super()._toursolver_new_shipment_advice_planer(
-            resource, pickings_to_plan
-        )
+    def _new_shipment_advice_planner(self, tour):
+        planner = super()._new_shipment_advice_planner(tour)
+        pickings_to_plan = planner.picking_to_plan_ids
         planner.release_channel_id = self.release_channel_id
+        # changing the release channel resets the pickings to plan
         planner.picking_to_plan_ids = pickings_to_plan
         return planner
